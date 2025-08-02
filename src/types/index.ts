@@ -1,3 +1,4 @@
+
 export interface SiteConfig extends HeaderProps {
   title: string;
   description: string;
@@ -6,13 +7,6 @@ export interface SiteConfig extends HeaderProps {
   socialLinks: { text: string; href: string }[];
   socialImage: string;
   canonicalURL?: string;
-}
-
-export interface SiteContent {
-  hero: HeroProps;
-  experience: ExperienceProps[];
-  projects: ProjectProps[];
-  about: AboutProps;
 }
 
 export interface HeroProps {
@@ -46,4 +40,17 @@ export interface AboutProps {
 export interface HeaderProps {
   siteLogo: string;
   navLinks: { text: string; href: string }[];
+}
+
+export type SkillCategory = {
+  category: string;
+  items: string[];
+};
+
+export interface SiteContent {
+  hero: HeroProps;
+  experience: ExperienceProps[];
+  projects: ProjectProps[];
+  about: AboutProps;
+  skills: SkillCategory[];
 }

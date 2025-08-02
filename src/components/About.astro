@@ -2,6 +2,9 @@
 import Section from "./Section.astro";
 import { Image } from "astro:assets";
 import type { AboutProps, HeroProps } from "@types";
+import { SITE_CONTENT } from '../config'; // Pastikan path ini benar!
+
+const { skills } = SITE_CONTENT;
 
 type Props = AboutProps & Pick<HeroProps, "name">;
 
@@ -22,5 +25,20 @@ const { description, image, name } = Astro.props;
         alt={name}
       />
     </div>
+  </div>
+</Section>
+
+<Section text="My Skills" href="skills"> {/* Anda bisa ubah text dan href sesuai keinginan */}
+  <div class="skills-grid">
+    {skills.map((categoryData) => (
+      <div class="skill-category">
+        <h3>{categoryData.category}</h3>
+        <ul>
+          {categoryData.items.map((skill) => (
+            <li>{skill}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
 </Section>
